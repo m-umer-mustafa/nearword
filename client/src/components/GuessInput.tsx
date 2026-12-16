@@ -40,8 +40,8 @@ export default function GuessInput({ onGuess, disabled, onHint, hint }: Props) {
           value={value}
           disabled={disabled}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Type a word and press Enter"
-          className="min-w-0 flex-1 rounded-2xl border border-line bg-panel px-5 py-4 text-xl font-semibold tracking-tight outline-none transition placeholder:text-frost/30 focus:border-ember/70 focus:shadow-[0_0_0_4px_rgb(255_107_44_/_0.15)] disabled:opacity-50"
+          placeholder="Type a word"
+          className="w-full min-w-0 flex-1 rounded-2xl border border-line bg-panel px-4 py-3.5 text-lg sm:px-5 sm:py-4 sm:text-xl font-semibold tracking-tight outline-none transition placeholder:text-frost/30 focus:border-ember/70 focus:shadow-[0_0_0_4px_rgb(255_107_44_/_0.15)] disabled:opacity-50"
           autoComplete="off"
           spellCheck={false}
           aria-label="Your guess"
@@ -49,12 +49,12 @@ export default function GuessInput({ onGuess, disabled, onHint, hint }: Props) {
         <button
           type="submit"
           disabled={disabled || busy}
-          className="rounded-2xl bg-ember px-6 text-lg font-bold text-ink transition hover:brightness-110 active:scale-[0.97] disabled:opacity-40"
+          className="shrink-0 rounded-2xl bg-ember px-4 text-lg font-bold sm:px-6 text-ink transition hover:brightness-110 active:scale-[0.97] disabled:opacity-40"
         >
           Guess
         </button>
       </div>
-      <div className="flex min-h-6 items-center justify-between text-sm">
+      <div className="flex min-h-6 flex-wrap items-center justify-between gap-x-3 text-sm">
         <span className="text-ember">{error}</span>
         {onHint && (
           <button type="button" onClick={onHint} disabled={disabled} className="text-frost/60 underline-offset-4 hover:text-sun hover:underline">

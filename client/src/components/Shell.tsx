@@ -24,14 +24,14 @@ export function Logo() {
 export default function Shell({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return (
     <div className="heat-backdrop grain min-h-screen">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4 sm:px-6 sm:py-5">
         <Logo />
-        <div className="flex items-center gap-4 text-sm text-frost/70">
+        <div className="flex min-w-0 items-center gap-3 whitespace-nowrap text-sm text-frost/70 sm:gap-4">
           {right}
           <AiKeyMenu />
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-6 pb-16">{children}</main>
+      <main className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">{children}</main>
     </div>
   );
 }

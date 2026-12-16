@@ -244,7 +244,7 @@ export default function Room() {
         )}
 
         {room?.state === "playing" && (
-          <motion.section key={`play-${room.round}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-6 grid gap-8 lg:grid-cols-[1fr_20rem]">
+          <motion.section key={`play-${room.round}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <div className="space-y-6">
               {meP?.solved ? (
                 <div className="rounded-2xl border border-sun/40 bg-sun/10 p-5 text-lg">

@@ -88,7 +88,7 @@ export default function Daily() {
   return (
     <Shell right={meta && <span className="font-mono">Puzzle #{meta.number}</span>}>
       <Confetti fire={confetti} />
-      <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_20rem]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="space-y-6">
           {state.solved ? (
             <motion.div

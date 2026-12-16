@@ -91,7 +91,7 @@ export default function Home() {
   }
 
   return (
-    <Shell right={<a href="https://github.com/m-umer-mustafa/nearword" className="hover:text-white">GitHub</a>}>
+    <Shell right={<a href="https://github.com/m-umer-mustafa/nearword" className="hidden hover:text-white sm:inline">GitHub</a>}>
       <section className="grid items-center gap-12 pt-8 md:grid-cols-[1.15fr_1fr] md:pt-16">
         <div>
           <motion.h1
