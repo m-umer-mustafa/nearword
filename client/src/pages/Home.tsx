@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getAiKey } from "../lib/aiKey";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import Shell from "../components/Shell";
@@ -77,14 +78,14 @@ export default function Home() {
 
   async function create() {
     saveName();
-    const res = await request<{ ok: boolean; code?: string; error?: string }>("room:create", { name, rounds });
+    const res = await request<{ ok: boolean; code?: string; error?: string }>("room:create", { name, rounds, aiKey: getAiKey() || undefined });
     if (!res.ok) return setError(res.error ?? "Could not create a room.");
     navigate(`/room/${res.code}`);
   }
 
   async function join() {
     saveName();
-    const res = await request<{ ok: boolean; code?: string; error?: string }>("room:join", { name, code });
+    const res = await request<{ ok: boolean; code?: string; error?: string }>("room:join", { name, code, aiKey: getAiKey() || undefined });
     if (!res.ok) return setError(res.error ?? "Could not join.");
     navigate(`/room/${res.code}`);
   }

@@ -6,6 +6,9 @@ import "./index.css";
 import Home from "./pages/Home";
 import Room from "./pages/Room";
 import Daily from "./pages/Daily";
+import { installAiKeyFetch } from "./lib/aiKey";
+
+installAiKeyFetch();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

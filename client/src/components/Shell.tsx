@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
+import AiKeyMenu from "./AiKeyMenu";
 
 export function Logo() {
   return (
@@ -25,7 +26,10 @@ export default function Shell({ children, right }: { children: ReactNode; right?
     <div className="heat-backdrop grain min-h-screen">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <Logo />
-        <div className="flex items-center gap-4 text-sm text-frost/70">{right}</div>
+        <div className="flex items-center gap-4 text-sm text-frost/70">
+          {right}
+          <AiKeyMenu />
+        </div>
       </header>
       <main className="mx-auto max-w-6xl px-6 pb-16">{children}</main>
     </div>

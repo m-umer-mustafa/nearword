@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { Match } from "../models/index.js";
 import { explainRound } from "../ai/claude.js";
+import { readKey } from "../ai/userKey.js";
 
 const ROUND_MS = Number(process.env.ROUND_SECONDS || 180) * 1000;
 const FIRST_BONUS = 250;
@@ -96,7 +97,9 @@ export function registerRooms(io, semantics) {
     io.to(room.code).emit("round:end", payload);
     broadcast(room);
     // The optional Claude note arrives a moment later so the results screen never waits on it.
-    explainRound(room.round.secret, closest).then((text) => {
+    // A player's own key pays for it: the host's first, otherwise anyone's in the room.
+    const aiKey = room.players.get(room.hostId)?.aiKey ?? players.find((p) => p.aiKey)?.aiKey ?? null;
+    explainRound(room.round.secret, closest, aiKey).then((text) => {
       if (text) io.to(room.code).emit("round:explanation", { secret: room.round.secret, text });
     });
     if (payload.final) {
@@ -178,6 +181,7 @@ export function registerRooms(io, semantics) {
       };
       rooms.set(room.code, room);
       const me = addPlayer(room, socket, name.data);
+      me.aiKey = readKey(data?.aiKey);
       ack?.({ ok: true, code: room.code, me: me.id });
       broadcast(room);
     });
@@ -191,8 +195,15 @@ export function registerRooms(io, semantics) {
       if (room.players.size >= 8) return ack?.({ ok: false, error: "That room is full." });
       leave(socket);
       const me = addPlayer(room, socket, name.data);
+      me.aiKey = readKey(data?.aiKey);
       ack?.({ ok: true, code: room.code, me: me.id });
       broadcast(room);
+    });
+
+    // A player added, changed or removed their own Anthropic key.
+    socket.on("ai:key", (key) => {
+      const player = rooms.get(socket.data.room)?.players.get(socket.id);
+      if (player) player.aiKey = readKey(key);
     });
 
     socket.on("game:start", () => {

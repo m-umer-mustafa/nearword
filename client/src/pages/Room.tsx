@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { getAiKey } from "../lib/aiKey";
 import { useNavigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import Shell from "../components/Shell";
@@ -98,7 +99,7 @@ export default function Room() {
 
   async function joinHere() {
     localStorage.setItem("nw:name", name.trim());
-    const res = await request<{ ok: boolean; error?: string }>("room:join", { name, code });
+    const res = await request<{ ok: boolean; error?: string }>("room:join", { name, code, aiKey: getAiKey() || undefined });
     if (res.ok) setNeedsName(false);
     else navigate("/");
   }

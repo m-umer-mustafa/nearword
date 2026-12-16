@@ -2,7 +2,7 @@ import express from "express";
 import { z } from "zod";
 import { DailyResult, Match } from "./models/index.js";
 import { normaliseWord } from "./game/semantics.js";
-import { claudeEnabled } from "./ai/claude.js";
+import { addKeyRoutes, claudeAvailable, serverHasKey, userKey } from "./ai/userKey.js";
 
 const todayKey = () => new Date().toISOString().slice(0, 10);
 const EPOCH = Date.UTC(2026, 0, 1);
@@ -19,7 +19,10 @@ export function apiRouter(semantics) {
     return dailyRounds.get(date);
   };
 
-  router.get("/health", (_req, res) => res.json({ ok: true, words: semantics.words.length, claude: claudeEnabled }));
+  router.use(userKey);
+  addKeyRoutes(router);
+
+  router.get("/health", (req, res) => res.json({ ok: true, words: semantics.words.length, claude: claudeAvailable(req.anthropicKey), serverKey: serverHasKey }));
 
   router.get("/daily", (_req, res) => {
     const date = todayKey();
