@@ -1,5 +1,7 @@
 # Nearword
 
+**Live demo:** https://nearword-ijua.onrender.com. Hosted on Render's free tier, so the first request after a quiet spell can take up to a minute while the server wakes up.
+
 **A real-time multiplayer word game where every guess is scored by meaning, not spelling.**
 
 Players race to find a secret word. Each guess gets a temperature from 0 to 100 based on how close its *meaning* is to the secret, computed with a sentence-embedding model on the server. Everyone sees how hot everyone else is getting in real time, but never their words.
